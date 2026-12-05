@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A fun browser-based football penalty shootout game.">
+  <title>Goal Rush — Football Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span>⚽</span> GOAL<span class="accent">RUSH</span></a>
+    <div class="top-label">PENALTY CHALLENGE <span class="live-dot"></span></div>
+    <button class="sound-toggle" id="soundToggle" aria-pressed="false">🔊 Sound: On</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">THE MOMENT IS YOURS</p>
+      <h1>ONE SHOT.<br><em>ONE GLORY.</em></h1>
+      <p>Pick your corner, time your shot and beat the goalkeeper.</p>
+    </section>
+
+    <section class="game-panel" aria-label="Football penalty game">
+      <div class="scoreboard">
+        <div><span class="small-label">YOU</span><strong id="score">0</strong></div>
+        <div class="round"><span class="small-label">ROUND</span><strong id="round">1 / 5</strong></div>
+        <div><span class="small-label">SAVES</span><strong id="saves">0</strong></div>
+      </div>
+
+      <div class="stadium">
+        <div class="stadium-lights"></div>
+        <div class="crowd">✦　✦　✦　✦　✦　✦　✦　✦　✦　✦　✦　✦</div>
+        <div class="goal">
+          <div class="net"></div>
+          <div class="keeper" id="keeper"><span>🧤</span></div>
+          <div class="goal-line"></div>
+        </div>
+        <div class="field">
+          <div class="penalty-box"></div>
+          <div class="penalty-arc"></div>
+          <div class="spot"></div>
+          <div class="ball" id="ball">⚽</div>
+          <div class="field-message" id="message">Choose a corner to take your shot!</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <p class="control-title">AIM YOUR SHOT</p>
+        <div class="aim-buttons">
+          <button class="aim-btn" data-aim="left" aria-label="Aim left">↖ <span>LEFT</span></button>
+          <button class="aim-btn selected" data-aim="center" aria-label="Aim center">↑ <span>CENTER</span></button>
+          <button class="aim-btn" data-aim="right" aria-label="Aim right">↗ <span>RIGHT</span></button>
+        </div>
+        <button class="shoot-btn" id="shootBtn">TAKE THE SHOT <span>➜</span></button>
+        <div class="power-row"><span>SHOT POWER</span><div class="power-track"><div class="power-fill" id="powerFill"></div></div><span id="powerText">75%</span></div>
+        <p class="hint">Tip: Choose a corner. The goalkeeper will try to guess your direction!</p>
+      </div>
+    </section>
+
+    <section class="how-to">
+      <h2>HOW TO PLAY</h2>
+      <div class="steps">
+        <div><b>01</b><strong>Choose</strong><span>Pick left, center or right.</span></div>
+        <div><b>02</b><strong>Shoot</strong><span>Press the button to kick.</span></div>
+        <div><b>03</b><strong>Score</strong><span>Beat the keeper in 5 rounds.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="result-modal" id="resultModal" aria-hidden="true">
+    <div class="result-card">
+      <div class="trophy">🏆</div>
+      <p class="eyebrow">FULL TIME</p>
+      <h2 id="resultTitle">MATCH COMPLETE</h2>
+      <p id="resultText">You scored 0 out of 5.</p>
+      <button class="shoot-btn" id="playAgain">PLAY AGAIN ↻</button>
+    </div>
+  </div>
+  <footer>GOALRUSH · A browser football mini-game · 2026</footer>
+  <script src="script.js"></script>
+</body>
+</html>
